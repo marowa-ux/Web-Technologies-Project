@@ -1,0 +1,33 @@
+<?php
+session_start();
+if(!isset($_SESSION['user']) || $_SESSION['user']['role'] != 'teacher'){
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+require_once '../../models/Schedule.php';
+require_once '../../models/User.php';
+
+$scheduleModel = new Schedule();
+$userModel = new User();
+
+$mySchedules = $scheduleModel->getSchedules('teacher', $_SESSION['user']['id']);
+
+// Add student names for JSON
+foreach($mySchedules as &$s){
+    $studentNames = [];
+    if(!empty($s['student_ids'])){
+        foreach(explode(',', $s['student_ids']) as $id){
+            $student = $userModel->getUserById($id);
+            if($student) $studentNames[] = $student['name'];
+        }
+    }
+    $s['student_names'] = $studentNames;
+}
+
+// Output JSON
+header('Content-Type: application/json');
+header('Content-Disposition: attachment; filename="teacher_schedule.json"');
+echo json_encode($mySchedules, JSON_PRETTY_PRINT);
+exit;
+?>

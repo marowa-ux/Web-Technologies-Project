@@ -1,0 +1,47 @@
+/* General Styles */
+body{font-family:Arial,sans-serif; background:#f4f4f4; margin:0; padding:0; transition: background 0.3s, color 0.3s;}
+a{text-decoration:none; color:#3b82f6;}
+a:hover{text-decoration:underline;}
+.container{width:90%; max-width:1200px; margin:0 auto;}
+h1,h2,h3{margin:10px 0;}
+button{padding:10px 15px; background:#3b82f6; color:#fff; border:none; border-radius:5px; cursor:pointer; transition: background 0.3s;}
+button:hover{background:#2563eb;}
+input, select{padding:10px; width:100%; margin-bottom:10px; border:1px solid #ccc; border-radius:5px;}
+.error{color:red; text-align:center;}
+.success{color:green; text-align:center;}
+
+/* Tables */
+table{width:100%; border-collapse:collapse; margin-bottom:20px;}
+table th, table td{padding:10px; border:1px solid #ccc; text-align:left;}
+table th{background:#3b82f6; color:#fff;}
+
+/* Form container */
+.form-container{width:350px; margin:50px auto; padding:20px; background:#fff; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+
+/* Dashboard Cards */
+.dashboard-cards{display:flex; flex-wrap:wrap; justify-content:space-around; margin:20px 0;}
+.card{background:#fff; padding:20px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1); text-align:center; width:25%; margin-bottom:20px;}
+.card a{display:inline-block; margin-top:10px; color:#3b82f6;}
+.card a:hover{text-decoration:underline;}
+
+/* Header */
+.site-header{background:#3b82f6; color:#fff; padding:10px 20px;}
+.site-header h1{margin:0; display:inline-block;}
+.site-header nav{display:inline-block; float:right;}
+.site-header nav ul{list-style:none; margin:0; padding:0;}
+.site-header nav ul li{display:inline-block; margin-left:15px;}
+.site-header nav ul li a{color:#fff; font-weight:bold;}
+.site-header nav ul li a:hover{text-decoration:underline;}
+.welcome-msg{margin-top:5px; font-size:0.9em;}
+.site-main{padding:20px;}
+
+/* Footer */
+.site-footer{background:#f1f1f1; color:#333; text-align:center; padding:15px 0; margin-top:20px;}
+
+/* Dark Mode */
+body.dark-mode{background:#121212; color:#eee;}
+body.dark-mode table th{background:#1f1f1f; color:#eee;}
+body.dark-mode table td{border-color:#333;}
+body.dark-mode .site-header{background:#1f1f1f;}
+body.dark-mode .card{background:#1f1f1f; color:#eee;}
+body.dark-mode .form-container{background:#1f1f1f; color:#eee;}
